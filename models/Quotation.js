@@ -1,6 +1,11 @@
 const mongoose = require("mongoose");
 
 const quotationScheme = new mongoose.Schema({
+  product: {
+    type: String,
+    default: "General Enquiry",
+  },
+
   Customername: {
     type: String,
     required: true,
@@ -31,13 +36,19 @@ const quotationScheme = new mongoose.Schema({
   },
 
   Quantity: {
-    type: String,
+    type: Number,
     required: true,
     min: 1,
   },
 
   requirements: {
     type: String,
+  },
+
+  status: {
+    type: String,
+    enum: ["Pending", "Approved", "Closed"],
+    default: "Pending",
   },
 
   CreatedAt: {
